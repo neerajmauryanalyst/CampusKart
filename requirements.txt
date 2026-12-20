@@ -1,0 +1,15 @@
+# Runtime dependencies for the Vercel function.
+fastapi==0.162.5
+SQLAlchemy==2.0.59
+pydantic==2.14.4
+pydantic-settings==2.15.0
+email-validator==2.3.0
+PyMySQL==1.2.4
+cryptography==51.0.1
+PyJWT==2.15.1
+argon2-cffi==25.1.0
+python-multipart==0.0.32
+pillow==12.3.0
+cloudinary==1.48.0
+google-genai==2.33.0
+httpx==0.29.0

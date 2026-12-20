@@ -9,6 +9,7 @@ import { useState } from "react";
 import { useData } from "../hooks/useData";
 import { categories, conditions } from "../utils/items";
 import Card from "../components/Card";
+import examples from "../assets/examples.json";
 export default function Catalog({ path, query = "", reset }) {
   const home = path === "/items";
   const { data = [], isPending, isError, refetch } = useData(path, !home);
@@ -18,7 +19,8 @@ export default function Catalog({ path, query = "", reset }) {
     [filters, show] = useState(false),
     [limit, max] = useState(""),
     [condition, set] = useState("");
-  const items = data
+  const preview = home && !isError && !isPending && data.length === 0;
+  const items = (preview ? examples : data)
     .filter(
       (i) =>
         (cat === "All" || cat === i.category) &&
@@ -85,15 +87,17 @@ export default function Catalog({ path, query = "", reset }) {
         )}
         <div className="row heading">
           <h2>
-            {home
-              ? query
-                ? "Search results"
-                : cat === "All"
-                  ? "Fresh listings"
-                  : cat
-              : path === "/saved"
-                ? "Saved items"
-                : "My listings"}
+            {preview
+              ? "Sample listings"
+              : home
+                ? query
+                  ? "Search results"
+                  : cat === "All"
+                    ? "Fresh listings"
+                    : cat
+                : path === "/saved"
+                  ? "Saved items"
+                  : "My listings"}
           </h2>
           <div className="flex gap-2">
             <button

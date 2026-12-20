@@ -3,11 +3,14 @@ import { api } from "../services/api";
 import { useData } from "../hooks/useData";
 import { useMarket } from "../context/Market";
 import { money } from "../utils/items";
+import examples from "../assets/examples.json";
 export default function Detail() {
   const { id } = useParams(),
     nav = useNavigate(),
     { act, user, ask } = useMarket();
-  const { data: i, isError } = useData("/items/" + id);
+  const example = examples.find((item) => String(item.id) === id);
+  const { data, isError } = useData(example ? "/items" : "/items/" + id);
+  const i = example || data;
   if (!i) return <p>{isError ? "This listing is unavailable." : "Loading…"}</p>;
   const mine = i.owner_id === user?.id;
   function change(action) {
@@ -29,7 +32,12 @@ export default function Detail() {
         <strong>
           {i.seller} · {i.location}
         </strong>
-        {mine ? (
+        {example ? (
+          <p>
+            This example is for demonstration only. Use Sell to publish a real
+            listing.
+          </p>
+        ) : mine ? (
           <button
             className="primary"
             onClick={() => change(i.status === "sold" ? "available" : "sold")}
@@ -63,7 +71,7 @@ export default function Detail() {
             Sign in to message seller
           </button>
         )}
-        {(mine || user?.admin) && (
+        {!example && (mine || user?.admin) && (
           <button
             className="link"
             onClick={() =>

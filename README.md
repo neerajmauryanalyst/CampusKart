@@ -6,6 +6,12 @@ Akhil Gojami · BITS ID 202217B3497 · Mentor Dhana Raju · Artificial Intellige
 
 Students list pre-owned essentials, find nearby items and agree on a campus handoff by private message. The demo uses BITS Pilani and INR. Sales are settled in person. There is no payment processing or delivery tracking.
 
+## Vercel deployment
+
+The [live marketplace](https://campuskart-woad.vercel.app) serves the React bundle and FastAPI under the same origin. Vercel uses the repository root, vercel.json, api/index.py and the root requirements.txt. The deployed function forces production mode. It needs DATABASE_URL (MySQL via PyMySQL with TLS), JWT_SECRET and CLOUDINARY_URL as sensitive production variables. GEMINI_API_KEY is optional. Never add secrets to frontend variables. The demo uses TiDB Cloud's MySQL-compatible service. Claim the database and image storage before their trial deadlines and keep spending disabled.
+
+Apply migrations from backend with the target DATABASE_URL set in a private terminal before releasing schema changes. Deploy from the repository root with `vercel deploy --prod`. GitHub pushes alone do not deploy until the repository is connected in Vercel. Verify /api/health and /api/ready, then check login, listing publication and photo delivery. Photos are capped at 4 MB. Sample cards only appear when the public catalog is empty and cannot receive messages.
+
 ## Run locally
 
 Use Python 3.10 and Node 24. From the repository root in PowerShell, run the following in the first terminal.

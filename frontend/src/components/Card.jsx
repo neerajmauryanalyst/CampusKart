@@ -26,11 +26,11 @@ export default function Card({ item: i, saved }) {
               <MapPin size={14} />
               {i.location}
             </span>
-            {age(i.created)}
+            {i.status === "Sample" ? i.condition : age(i.created)}
           </div>
         </div>
       </Link>
-      {i.status !== "removed" && (
+      {i.status !== "removed" && i.status !== "Sample" && (
         <button
           className="heart"
           aria-label={saved ? "Unsave " + i.title : "Save " + i.title}

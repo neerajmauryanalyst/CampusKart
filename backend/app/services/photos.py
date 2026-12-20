@@ -6,16 +6,17 @@ from uuid import uuid4
 from fastapi import HTTPException
 from PIL import Image, ImageOps
 
-from app.core.config import cfg
+from app.core.config import cfg, secure
 
 folder = Path("uploads")
-folder.mkdir(exist_ok=True)
+if not secure:
+    folder.mkdir(exist_ok=True)
 
 
 def store(file):
-    raw = file.read(5 * 1024 * 1024 + 1)
-    if len(raw) > 5 * 1024 * 1024:
-        raise HTTPException(413, "Photo exceeds 5 MB")
+    raw = file.read(4_000_001)
+    if len(raw) > 4_000_000:
+        raise HTTPException(413, "Photo exceeds 4 MB")
     try:
         with Image.open(BytesIO(raw), formats=["JPEG", "PNG", "WEBP"]) as img:
             if img.width * img.height > 20000000:

@@ -25,7 +25,7 @@ export default function Sell() {
     const data = Object.fromEntries(new FormData(e.target));
     const photo = data.photo;
     delete data.photo;
-    if (photo.size > 5242880) return notify("Photo exceeds 5 MB");
+    if (photo.size > 4000000) return notify("Photo exceeds 4 MB");
     const form = new FormData();
     form.append("data", JSON.stringify(data));
     form.append("photo", photo);
@@ -101,7 +101,7 @@ export default function Sell() {
           <input name="location" required minLength={2} maxLength={70} />
         </label>
         <label>
-          Photo · up to 5 MB
+          Photo · up to 4 MB
           <input
             required
             type="file"
