@@ -1,0 +1,5 @@
+target-version = "py310"
+[lint]
+extend-select = ["I","B","BLE","C4","S110"]
+[lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Form", "fastapi.Cookie"]
